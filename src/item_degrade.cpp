@@ -460,7 +460,7 @@ time_duration item::get_shelf_life() const
         if( is_comestible() ) {
             return get_comestible()->spoils;
         } else if( is_corpse() ) {
-            return 24_hours;
+            return 2_hours * get_option<int>( "MAXIMUM_CORPSE_REANIMATION_HOURS" );
         }
     }
     return 0_turns;
@@ -1284,11 +1284,7 @@ bool item::will_explode_in_fire() const
 
 bool item::has_rotten_away() const
 {
-    if( is_corpse() && !can_revive() ) {
-        return get_rot() > 10_days;
-    } else {
-        return get_relative_rot() > 2.0;
-    }
+    return get_relative_rot() > 2.0;
 }
 
 void item::apply_freezerburn()
